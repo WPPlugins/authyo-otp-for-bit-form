@@ -1,0 +1,904 @@
+/* Authyo OTP for Bit Form — frontend OTP widget styles.
+ * Colored-left-border panel, slide-in/out reveal animation, method-selector
+ * grid, success banner, resend timer, fallback links and accessible focus
+ * states.
+ */
+
+.authyo-bf-panel {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	flex: 0 0 100%;
+	float: none;
+	clear: both;
+	margin: 15px 0;
+	padding: 15px;
+	border: 1px solid #e2e4e7;
+	background: #fcfcfc;
+	border-radius: 4px;
+	position: relative;
+	border-left: 4px solid #25d366; /* phone: green */
+}
+
+.authyo-bf-panel[data-channel-type="email"] {
+	border-left-color: #0073aa; /* email: blue */
+}
+
+/* Visibility toggle used by frontend.js (replaces element.style.display). */
+.authyo-bf-is-hidden,
+html body .authyo-bf-is-hidden {
+	display: none !important;
+}
+
+/* Hidden by default — revealed when the field holds a valid value. */
+.authyo-bf-panel:not(.authyo-bf-active) {
+	display: none;
+}
+
+@keyframes authyo-bf-slide-in {
+	from { opacity: 0; transform: translateY(-8px); max-height: 0; }
+	to   { opacity: 1; transform: translateY(0); max-height: 1000px; }
+}
+
+@keyframes authyo-bf-slide-out {
+	from { opacity: 1; transform: translateY(0); max-height: 1000px; }
+	to   { opacity: 0; transform: translateY(-8px); max-height: 0; }
+}
+
+.authyo-bf-panel.authyo-bf-active {
+	display: block;
+	animation: authyo-bf-slide-in 0.3s ease-out forwards;
+}
+
+.authyo-bf-panel.authyo-bf-sliding-out {
+	display: block;
+	animation: authyo-bf-slide-out 0.25s ease-in forwards;
+}
+
+/* Respect the visitor's reduced-motion preference: no slide animation. */
+@media (prefers-reduced-motion: reduce) {
+	.authyo-bf-panel.authyo-bf-active,
+	.authyo-bf-panel.authyo-bf-sliding-out {
+		animation: none;
+	}
+}
+
+.authyo-bf-panel * {
+	box-sizing: border-box;
+}
+
+.authyo-bf-step-send,
+.authyo-bf-step-verify {
+	width: 100%;
+}
+
+.authyo-bf-sent-msg {
+	margin: 0 0 8px;
+	font-size: 13px;
+	color: #3c434a;
+}
+
+.authyo-bf-input-group {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 10px;
+	flex-wrap: wrap;
+}
+
+.authyo-bf-btn {
+	padding: 8px 16px;
+	background-color: #2271b1;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 14px;
+	line-height: normal;
+	transition: background 0.2s;
+}
+
+.authyo-bf-btn:hover {
+	background-color: #135e96;
+}
+
+.authyo-bf-btn:disabled,
+.authyo-bf-btn.authyo-bf-disabled {
+	background-color: #a7aaad !important;
+	cursor: not-allowed;
+	color: #fff !important;
+}
+
+.authyo-bf-otp-input {
+	padding: 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	flex: 1;
+	min-width: 120px;
+	max-width: 200px;
+}
+
+.authyo-bf-otp-input:focus {
+	border-color: #2271b1;
+	outline: none;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+/* Messages */
+.authyo-bf-message {
+	font-size: 13px;
+	margin-top: 8px;
+	font-weight: 500;
+}
+
+.authyo-bf-message.authyo-bf-success {
+	color: #00861f; /* 4.6:1 on the panel background (WCAG AA) */
+}
+
+.authyo-bf-message.authyo-bf-error {
+	color: #d63638;
+}
+
+/* Resend & Timer */
+.authyo-bf-resend-wrapper {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 13px;
+}
+
+.authyo-bf-timer {
+	color: #646970;
+	font-variant-numeric: tabular-nums;
+}
+
+.authyo-bf-btn-link {
+	background: none;
+	border: none;
+	color: #2271b1;
+	text-decoration: underline;
+	cursor: pointer;
+	padding: 0;
+	font-size: inherit;
+}
+
+.authyo-bf-btn-link:hover {
+	color: #135e96;
+}
+
+.authyo-bf-btn-link:disabled {
+	color: #a7aaad;
+	text-decoration: none;
+	cursor: default;
+}
+
+.authyo-bf-btn-link:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+/* Fallback options */
+.authyo-bf-fallback-options {
+	padding-top: 10px;
+	border-top: 1px dashed #dedede;
+	font-size: 13px;
+}
+
+/* Rendered as <button type="button"> (keyboard/AT-friendly) but styled as a text link. */
+.authyo-bf-fallback-link {
+	display: inline-block;
+	margin-right: 15px;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-bottom: 1px dotted #2271b1;
+	border-radius: 0;
+	color: #2271b1;
+	font: inherit;
+	line-height: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.authyo-bf-fallback-link:hover {
+	border-bottom-style: solid;
+	color: #135e96;
+}
+
+.authyo-bf-fallback-link:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+/* Success banner */
+.authyo-bf-success-banner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: #fff;
+	padding: 10px;
+	border-radius: 4px;
+	border-left: 4px solid #0073aa;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.authyo-bf-success-banner.authyo-bf-skipped-banner {
+	border-left-color: #d63638;
+}
+
+.authyo-bf-success-text {
+	color: #00861f;
+	font-weight: 500;
+	font-size: 14px;
+}
+
+.authyo-bf-skipped-banner .authyo-bf-success-text {
+	color: #d63638;
+}
+
+.authyo-bf-btn-change {
+	background: #000;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	padding: 6px 12px;
+	font-size: 12px;
+	cursor: pointer;
+	margin-left: 10px;
+}
+
+.authyo-bf-btn-change:hover {
+	background: #333;
+}
+
+/* The button sits on a white banner, so the ring must be dark to be visible. */
+.authyo-bf-btn-change:focus-visible {
+	outline: 2px solid #135e96;
+	outline-offset: 2px;
+}
+
+/* Method selector */
+.authyo-bf-method-selector {
+	margin-top: 15px;
+	padding: 15px;
+	background: #fff;
+	border: 1px solid #2271b1;
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.authyo-bf-method-selector-message {
+	margin: 0 0 15px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #3c434a;
+}
+
+.authyo-bf-method-selector-buttons {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 15px;
+}
+
+@media (max-width: 600px) {
+	.authyo-bf-method-selector-buttons {
+		grid-template-columns: 1fr;
+	}
+}
+
+.authyo-bf-method-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 15px;
+	font-size: 14px;
+	font-weight: 500;
+	background: #fff;
+	border: 1px solid #2271b1;
+	border-radius: 4px;
+	color: #2271b1;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	width: 100%;
+}
+
+.authyo-bf-method-btn:hover {
+	background: #f0f6fc;
+	border-color: #2271b1;
+	color: #2271b1;
+	transform: translateY(-1px);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.authyo-bf-method-btn:active {
+	transform: translateY(0);
+	box-shadow: none;
+	background: #e5e5e5;
+}
+
+.authyo-bf-method-btn:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.authyo-bf-method-btn.authyo-bf-disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.authyo-bf-method-btn.authyo-bf-skip-btn {
+	border-color: #d63638;
+	color: #d63638;
+	background: #fff;
+}
+
+.authyo-bf-method-btn.authyo-bf-skip-btn:hover {
+	background: #fef1f1;
+	border-color: #d63638;
+	color: #d63638;
+}
+
+/* Standalone skip button (outside method selector) */
+.authyo-bf-skip-standalone {
+	background-color: #d63638 !important;
+	margin-left: 10px;
+}
+
+.authyo-bf-skip-standalone:hover {
+	background-color: #a00 !important;
+}
+
+/* Disabled input (bypassed/skipped state — the field stays visible but locked;
+   on a full OTP verify the field is hidden entirely instead, see frontend.js
+   handleVerified()). */
+.authyo-bf-disabled-input {
+	background-color: #f0f0f0 !important;
+	color: #666 !important;
+	cursor: not-allowed !important;
+	border-color: #a7aaad !important;
+}
+
+/* Screen-reader-only text: visually hidden but announced by assistive tech. */
+.authyo-bf-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.authyo-bf-btn:focus-visible {
+	outline: 2px solid #135e96;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* Country dropdown (phone fields) — wraps the native <input type="tel">
+   Bit Form rendered. */
+.authyo-bf-phone-wrapper {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	position: relative;
+	width: 100%;
+}
+
+.authyo-bf-country-selector-container {
+	position: relative;
+	flex: 0 0 170px;
+	max-width: 170px;
+}
+
+.authyo-bf-country-dropdown-wrapper {
+	position: relative;
+	cursor: pointer;
+}
+
+.authyo-bf-country-search {
+	width: 100%;
+	padding: 8px 30px 8px 10px;
+	font-size: 13px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #f5f5f5;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 40px;
+	box-sizing: border-box;
+}
+
+.authyo-bf-country-search::placeholder {
+	color: #333;
+	opacity: 1;
+}
+
+.authyo-bf-country-search:focus {
+	border-color: #2271b1;
+	outline: none;
+	box-shadow: 0 0 0 1px #2271b1;
+	background: #fff;
+}
+
+.authyo-bf-dropdown-arrow {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	pointer-events: none;
+	color: #666;
+	font-size: 10px;
+}
+
+/* Lives on <body> (Bit Form's phone wrapper clips overflow); top/left/
+   width/max-height are set by frontend.js positionList(). */
+.authyo-bf-country-list {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 280px;
+	max-height: 300px;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior: contain;
+	background: #fff;
+	color: #1d2327;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 999999;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	font-family: inherit;
+}
+
+.authyo-bf-country-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	cursor: pointer;
+	border-bottom: 1px solid #f0f0f0;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.authyo-bf-country-item:hover,
+.authyo-bf-country-item.authyo-bf-highlighted {
+	background-color: #e2f0f9;
+}
+
+.authyo-bf-country-item[aria-selected="true"] {
+	background-color: #e7f3f8;
+	font-weight: 500;
+}
+
+.authyo-bf-country-flag {
+	font-size: 16px;
+	font-weight: 600;
+	color: #666;
+	min-width: 28px;
+	font-family: "Twemoji Country Flags", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.authyo-bf-country-name {
+	flex: 1;
+	min-width: 0;
+}
+
+.authyo-bf-country-dial {
+	color: #666;
+	white-space: nowrap;
+}
+
+.authyo-bf-phone-wrapper input[type="tel"] {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Small screens: let the selector shrink so the phone input keeps room;
+   16px font stops iOS Safari zooming in on focus. */
+@media (max-width: 480px) {
+	.authyo-bf-country-selector-container {
+		flex: 0 0 42%;
+		max-width: 42%;
+	}
+
+	.authyo-bf-country-search {
+		font-size: 16px;
+	}
+
+	.authyo-bf-country-item {
+		padding: 11px 12px;
+		font-size: 15px;
+	}
+}
+
+/* =========================================================================
+   Theme / third-party isolation layer
+   -------------------------------------------------------------------------
+   Themes (Astra, Elementor kits, Divi, …) style bare elements with selectors
+   like `input[type="text"]`, `.entry-content button` or `#page input`, which
+   out-rank the single-class rules above. This layer re-asserts the widget's
+   own look with higher specificity + !important on the properties themes
+   typically touch, so it renders the same on every site. Keep values in sync
+   with the base rules above.
+   ========================================================================= */
+
+/* Stylesheet-presence probe read by frontend.js ensureStyles(). */
+.authyo-bf-css-probe {
+	position: absolute !important;
+	z-index: 7357 !important;
+	width: 0 !important;
+	height: 0 !important;
+	overflow: hidden !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+/* Bit Form's own country dropdown is replaced by ours. */
+html body .authyo-bf-has-country .bf-dpd-wrp,
+html body .authyo-bf-has-country [class*="-dpd-wrp"],
+html body .authyo-bf-has-country .bf-phone-option-wrp,
+html body .authyo-bf-has-country [class*="-phone-option-wrp"] {
+	display: none !important;
+}
+
+/* --- Panel typography baseline --- */
+html body .authyo-bf-panel {
+	font-family: inherit !important;
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+	color: #1d2327 !important;
+	text-align: left !important;
+}
+
+html body .authyo-bf-panel *,
+html body .authyo-bf-phone-wrapper *,
+html body .authyo-bf-country-list,
+html body .authyo-bf-country-list * {
+	box-sizing: border-box !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+	text-shadow: none !important;
+}
+
+/* --- Primary buttons --- */
+html body .authyo-bf-panel .authyo-bf-btn {
+	align-items: center !important;
+	justify-content: center !important;
+	width: auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 8px 16px !important;
+	background: #2271b1 !important;
+	color: #fff !important;
+	border: none !important;
+	border-radius: 4px !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	line-height: 1.4 !important;
+	text-decoration: none !important;
+	cursor: pointer !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-btn:hover,
+html body .authyo-bf-panel .authyo-bf-btn:focus {
+	background: #135e96 !important;
+	color: #fff !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-btn.authyo-bf-skip-standalone {
+	margin-left: 10px !important;
+	background: #d63638 !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-btn.authyo-bf-skip-standalone:hover {
+	background: #a00 !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-btn:disabled,
+html body .authyo-bf-panel .authyo-bf-btn.authyo-bf-disabled {
+	background: #a7aaad !important;
+	color: #fff !important;
+	cursor: not-allowed !important;
+}
+
+/* --- OTP code input --- */
+html body .authyo-bf-panel input.authyo-bf-otp-input {
+	flex: 1 1 120px !important;
+	width: auto !important;
+	min-width: 120px !important;
+	max-width: 200px !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 8px !important;
+	background: #fff !important;
+	color: #1d2327 !important;
+	border: 1px solid #c3c4c7 !important;
+	border-radius: 4px !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: 14px !important;
+	line-height: 1.4 !important;
+}
+
+html body .authyo-bf-panel input.authyo-bf-otp-input:focus {
+	border-color: #2271b1 !important;
+	outline: none !important;
+	box-shadow: 0 0 0 1px #2271b1 !important;
+}
+
+/* --- Text-link style buttons (Resend, fallback channels) --- */
+html body .authyo-bf-panel .authyo-bf-btn-link,
+html body .authyo-bf-panel .authyo-bf-fallback-link {
+	width: auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	background: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	color: #2271b1 !important;
+	font-family: inherit !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+	line-height: inherit !important;
+	cursor: pointer !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-btn-link {
+	text-decoration: underline !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-fallback-link {
+	margin-right: 15px !important;
+	border-bottom: 1px dotted #2271b1 !important;
+	text-decoration: none !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-btn-link:hover,
+html body .authyo-bf-panel .authyo-bf-fallback-link:hover {
+	background: none !important;
+	color: #135e96 !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-btn-link:disabled {
+	color: #a7aaad !important;
+	text-decoration: none !important;
+	cursor: default !important;
+}
+
+/* --- Success banner "Change" button --- */
+html body .authyo-bf-success-banner .authyo-bf-btn-change {
+	width: auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 0 0 10px !important;
+	padding: 6px 12px !important;
+	background: #000 !important;
+	color: #fff !important;
+	border: none !important;
+	border-radius: 4px !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: 12px !important;
+	line-height: 1.4 !important;
+	cursor: pointer !important;
+}
+
+html body .authyo-bf-success-banner .authyo-bf-btn-change:hover {
+	background: #333 !important;
+	color: #fff !important;
+}
+
+/* --- Method selector buttons --- */
+html body .authyo-bf-panel .authyo-bf-method-btn {
+	width: 100% !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 12px 15px !important;
+	background: #fff !important;
+	color: #2271b1 !important;
+	border: 1px solid #2271b1 !important;
+	border-radius: 4px !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	line-height: 1.4 !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-method-btn:hover {
+	background: #f0f6fc !important;
+	color: #2271b1 !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-method-btn.authyo-bf-skip-btn {
+	border-color: #d63638 !important;
+	color: #d63638 !important;
+	background: #fff !important;
+}
+
+html body .authyo-bf-panel .authyo-bf-method-btn.authyo-bf-skip-btn:hover {
+	background: #fef1f1 !important;
+}
+
+/* --- Country selector --- */
+html body .authyo-bf-phone-wrapper {
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	gap: 8px !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+html body .authyo-bf-phone-wrapper .authyo-bf-country-selector-container {
+	position: relative !important;
+	flex: 0 0 170px !important;
+	width: 170px !important;
+	max-width: 170px !important;
+	margin: 0 !important;
+}
+
+html body .authyo-bf-phone-wrapper .authyo-bf-country-dropdown-wrapper {
+	position: relative !important;
+	width: 100% !important;
+	margin: 0 !important;
+}
+
+html body .authyo-bf-phone-wrapper input.authyo-bf-country-search {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: 40px !important;
+	min-height: 40px !important;
+	margin: 0 !important;
+	padding: 8px 30px 8px 10px !important;
+	background: #f5f5f5 !important;
+	color: #1d2327 !important;
+	border: 1px solid #c3c4c7 !important;
+	border-radius: 4px !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 22px !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	cursor: pointer !important;
+	-webkit-appearance: none !important;
+	appearance: none !important;
+}
+
+html body .authyo-bf-phone-wrapper input.authyo-bf-country-search:focus {
+	background: #fff !important;
+	border-color: #2271b1 !important;
+	outline: none !important;
+	box-shadow: 0 0 0 1px #2271b1 !important;
+}
+
+html body .authyo-bf-phone-wrapper input.authyo-bf-country-search::placeholder {
+	color: #333 !important;
+	opacity: 1 !important;
+}
+
+html body .authyo-bf-phone-wrapper .authyo-bf-dropdown-arrow {
+	position: absolute !important;
+	right: 10px !important;
+	top: 50% !important;
+	transform: translateY(-50%) !important;
+	margin: 0 !important;
+	color: #666 !important;
+	font-size: 10px !important;
+	line-height: 1 !important;
+	pointer-events: none !important;
+}
+
+html body .authyo-bf-phone-wrapper input[type="tel"] {
+	flex: 1 1 0% !important;
+	width: auto !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+}
+
+html body .authyo-bf-country-list {
+	position: fixed !important;
+	z-index: 999999 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow-x: hidden !important;
+	overflow-y: auto !important;
+	background: #fff !important;
+	color: #1d2327 !important;
+	border: 1px solid #c3c4c7 !important;
+	border-radius: 4px !important;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+	font-size: 13px !important;
+	line-height: 1.4 !important;
+	text-align: left !important;
+	list-style: none !important;
+}
+
+html body .authyo-bf-country-list .authyo-bf-country-item {
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 8px 10px !important;
+	background: #fff !important;
+	color: #1d2327 !important;
+	border: 0 !important;
+	border-bottom: 1px solid #f0f0f0 !important;
+	font-size: 13px !important;
+	cursor: pointer !important;
+}
+
+html body .authyo-bf-country-list .authyo-bf-country-item:hover,
+html body .authyo-bf-country-list .authyo-bf-country-item.authyo-bf-highlighted {
+	background: #e2f0f9 !important;
+}
+
+html body .authyo-bf-country-list .authyo-bf-country-item[aria-selected="true"] {
+	font-weight: 600 !important;
+}
+
+html body .authyo-bf-country-list .authyo-bf-no-results {
+	color: #646970 !important;
+	cursor: default !important;
+}
+
+html body .authyo-bf-country-list .authyo-bf-country-name {
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	white-space: nowrap !important;
+}
+
+html body .authyo-bf-country-list .authyo-bf-country-dial {
+	flex: 0 0 auto !important;
+	color: #646970 !important;
+	white-space: nowrap !important;
+}
+
+html body .authyo-bf-country-list .authyo-bf-country-flag {
+	flex: 0 0 28px !important;
+	font-size: 16px !important;
+	color: #646970 !important;
+}
+
+@media (max-width: 480px) {
+	html body .authyo-bf-phone-wrapper .authyo-bf-country-selector-container {
+		flex: 0 0 42% !important;
+		width: 42% !important;
+		max-width: 42% !important;
+	}
+
+	html body .authyo-bf-phone-wrapper input.authyo-bf-country-search {
+		font-size: 16px !important;
+	}
+
+	html body .authyo-bf-country-list .authyo-bf-country-item {
+		padding: 11px 12px !important;
+		font-size: 15px !important;
+	}
+}

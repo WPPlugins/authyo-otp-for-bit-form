@@ -1,0 +1,530 @@
+/* Authyo OTP for Bit Form — admin settings screen. */
+
+.authyo-bf-admin-wrap .authyo-bf-tab-content {
+	margin-top: 20px;
+}
+
+.authyo-bf-settings-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 16px 20px;
+	margin-bottom: 20px;
+	max-width: 720px;
+}
+
+.authyo-bf-settings-card h3 {
+	margin-top: 0;
+}
+
+/* Official partner banner (shown under the page title on every tab). */
+.authyo-bf-partner-banner {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	max-width: 720px;
+	margin: 12px 0 16px;
+	padding: 12px 16px;
+	background: #f0f6ec;
+	border: 1px solid #c3e1b4;
+	border-left: 4px solid #2c974b;
+	border-radius: 6px;
+}
+
+.authyo-bf-partner-banner .dashicons {
+	color: #2c974b;
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+	flex-shrink: 0;
+}
+
+.authyo-bf-partner-banner p {
+	margin: 0;
+}
+
+/* General tab: account card on the left, API credentials on the right. */
+.authyo-bf-general-layout {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	align-items: start;
+	max-width: 1440px;
+}
+
+.authyo-bf-general-layout .authyo-bf-settings-card {
+	max-width: none;
+	margin-bottom: 0;
+}
+
+@media (max-width: 1100px) {
+	.authyo-bf-general-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+.authyo-bf-getstarted-card {
+	max-width: 720px;
+	background: #f3f8ff;
+	border: 1px solid #b8daff;
+	border-left: 4px solid #2271b1;
+}
+
+.authyo-bf-getstarted-card .button-hero {
+	margin: 4px 0 8px;
+}
+
+.authyo-bf-account-screenshot {
+	max-width: 100%;
+	height: auto;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Search box above the selected-countries checklist. */
+.authyo-bf-country-search {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	margin: 0 0 8px;
+}
+
+.authyo-bf-country-search .authyo-bf-country-filter {
+	width: 100%;
+	max-width: 320px;
+}
+
+.authyo-bf-country-status {
+	color: #50575e;
+	font-size: 12px;
+}
+
+/* A grid that only scrolls vertically (the old two-column layout also spilled
+ * into extra columns and showed a horizontal scrollbar). */
+.authyo-bf-country-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 2px 16px;
+	max-height: 260px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 10px 14px;
+}
+
+.authyo-bf-country-grid .authyo-bf-country-checkbox-label.authyo-bf-is-hidden,
+.authyo-bf-country-empty.authyo-bf-is-hidden {
+	display: none;
+}
+
+/* Per-form OTP on/off switch (Forms tab). */
+.authyo-bf-toggle-switch {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 24px;
+	vertical-align: middle;
+}
+
+.authyo-bf-toggle-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.authyo-bf-toggle-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #c3c4c7;
+	border-radius: 24px;
+	transition: 0.15s;
+}
+
+.authyo-bf-toggle-slider::before {
+	content: "";
+	position: absolute;
+	height: 18px;
+	width: 18px;
+	left: 3px;
+	bottom: 3px;
+	background-color: #fff;
+	border-radius: 50%;
+	transition: 0.15s;
+}
+
+.authyo-bf-toggle-switch input:checked + .authyo-bf-toggle-slider {
+	background-color: #2271b1;
+}
+
+.authyo-bf-toggle-switch input:checked + .authyo-bf-toggle-slider::before {
+	transform: translateX(20px);
+}
+
+.authyo-bf-toggle-switch input:disabled + .authyo-bf-toggle-slider {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.authyo-bf-toggle-switch input:focus-visible + .authyo-bf-toggle-slider {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+/* Utility classes replacing inline style="" attributes. */
+/* #1a7f37 on white is 5.1:1 (WCAG AA for small text). */
+.authyo-bf-saved-label {
+	color: #1a7f37;
+}
+
+.authyo-bf-country-subrow {
+	margin-top: 12px;
+}
+
+.authyo-bf-country-subrow.authyo-bf-is-hidden {
+	display: none;
+}
+
+.authyo-bf-country-checkbox-label {
+	display: block;
+}
+
+.authyo-bf-settings-card--full {
+	max-width: 100%;
+}
+
+.authyo-bf-col-narrow {
+	width: 160px;
+}
+
+/* Verification Methods tab: two-column card grid. */
+.authyo-bf-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	max-width: 960px;
+}
+
+.authyo-bf-span-2 {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 782px) {
+	.authyo-bf-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.authyo-bf-card {
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.authyo-bf-admin-wrap .authyo-bf-card h3 {
+	margin: 0 0 4px;
+	font-size: 14px;
+}
+
+.authyo-bf-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.authyo-bf-card-desc {
+	margin: 0 0 12px;
+	color: #646970;
+	font-size: 13px;
+}
+
+.authyo-bf-card fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.authyo-bf-block {
+	margin-top: 12px;
+}
+
+.authyo-bf-card h3 + .authyo-bf-block {
+	margin-top: 10px;
+}
+
+/* Compact stacked label + input fields. */
+.authyo-bf-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px 14px;
+	margin-top: 10px;
+}
+
+.authyo-bf-field label,
+.authyo-bf-field-label {
+	display: block;
+	margin-bottom: 4px;
+	padding: 0;
+	color: #1d2327;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.authyo-bf-field input[type="number"] {
+	width: 100%;
+	max-width: 110px;
+}
+
+.authyo-bf-field select {
+	width: 100%;
+	max-width: 320px;
+}
+
+.authyo-bf-hint {
+	margin: 4px 0 0;
+	color: #646970;
+	font-size: 12px;
+}
+
+/* Pill-style checkbox / radio chips. */
+.authyo-bf-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.authyo-bf-chip {
+	position: relative;
+	cursor: pointer;
+}
+
+.authyo-bf-chip input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+}
+
+.authyo-bf-chip-body {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	color: #3c434a;
+	font-size: 13px;
+	line-height: 1.4;
+	transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.authyo-bf-chip-body .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.authyo-bf-chip:hover .authyo-bf-chip-body {
+	border-color: #2271b1;
+}
+
+.authyo-bf-chip input:checked + .authyo-bf-chip-body {
+	background: #f0f6fc;
+	border-color: #2271b1;
+	color: #135e96;
+	font-weight: 600;
+}
+
+/* Tick so the selected state is not signalled by colour alone. */
+.authyo-bf-chip input:checked + .authyo-bf-chip-body::after {
+	content: "\2713";
+}
+
+.authyo-bf-chip input:focus-visible + .authyo-bf-chip-body {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+/* Switch + text rows (reuse the Forms-tab toggle). */
+.authyo-bf-switches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 28px;
+}
+
+.authyo-bf-switch-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 12px;
+	cursor: pointer;
+	font-size: 13px;
+}
+
+.authyo-bf-switches .authyo-bf-switch-row {
+	margin-top: 0;
+}
+
+/* How to Use tab: compact numbered step cards + tips row. */
+.authyo-bf-steps {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 12px;
+	max-width: 960px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.authyo-bf-step {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.authyo-bf-step:hover {
+	border-color: #2271b1;
+	box-shadow: 0 2px 8px rgba(34, 113, 177, 0.1);
+}
+
+.authyo-bf-step-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	margin-bottom: 8px;
+	border-radius: 50%;
+	background: #2271b1;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.authyo-bf-admin-wrap .authyo-bf-step-title {
+	margin: 0 0 4px;
+	font-size: 14px;
+}
+
+.authyo-bf-step-text {
+	flex: 1;
+	margin: 0;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.authyo-bf-step-link {
+	margin-top: 10px;
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.authyo-bf-step-link:hover,
+.authyo-bf-step-link:focus {
+	text-decoration: underline;
+}
+
+.authyo-bf-tips {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 12px;
+	max-width: 960px;
+}
+
+.authyo-bf-tip {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 10px 14px;
+	background: #f6f7f7;
+	border-radius: 8px;
+}
+
+.authyo-bf-tip .dashicons {
+	flex-shrink: 0;
+	color: #2271b1;
+}
+
+.authyo-bf-tip p {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #50575e;
+}
+
+/* "Need help?" line at the bottom of every settings tab. */
+.authyo-bf-support {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 720px;
+	margin: 16px 0 0;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.authyo-bf-support .dashicons {
+	flex: 0 0 auto;
+	color: #646970;
+}
+
+/* API Credentials: "Remove saved keys" and its inline confirmation. */
+.authyo-bf-remove-keys {
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.authyo-bf-remove-keys-confirm {
+	margin-top: 10px;
+	padding: 10px 12px 2px;
+	background: #fcf0f1;
+	border: 1px solid #f2c7c9;
+	border-left: 4px solid #d63638;
+	border-radius: 4px;
+}
+
+.authyo-bf-remove-keys-confirm.authyo-bf-is-hidden {
+	display: none;
+}
+
+.authyo-bf-remove-keys-confirm p {
+	margin: 0 0 10px;
+}
+
+.authyo-bf-remove-keys-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.authyo-bf-danger.button {
+	background: #d63638;
+	border-color: #b32d2e;
+	color: #fff;
+}
+
+.authyo-bf-danger.button:hover,
+.authyo-bf-danger.button:focus {
+	background: #b32d2e;
+	border-color: #8a2424;
+	color: #fff;
+}

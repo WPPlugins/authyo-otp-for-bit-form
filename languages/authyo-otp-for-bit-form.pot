@@ -1,0 +1,1049 @@
+# Copyright (C) 2026 Authyo
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Authyo OTP for Bit Form 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authyo-otp-for-bit-form\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-17T12:42:07+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: authyo-otp-for-bit-form\n"
+
+#. Plugin Name of the plugin
+#: authyo-otp-for-bit-form.php
+#: authyo-otp-for-bit-form.php:260
+#: authyo-otp-for-bit-form.php:275
+#: includes/class-authyo-bf-admin.php:189
+#: includes/class-authyo-bf-admin.php:190
+#: includes/class-authyo-bf-admin.php:564
+msgid "Authyo OTP for Bit Form"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: authyo-otp-for-bit-form.php
+msgid "https://authyo.io/"
+msgstr ""
+
+#. Description of the plugin
+#: authyo-otp-for-bit-form.php
+msgid "Secure your Bit Form forms with Authyo OTP Verification via Email, SMS, WhatsApp, or Voice."
+msgstr ""
+
+#. Author of the plugin
+#: authyo-otp-for-bit-form.php
+msgid "Authyo"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:72
+msgid "Authyo OTP for Bit Form requires the Bit Form plugin to be installed and active."
+msgstr ""
+
+#. translators: %s: link to the Bit Form plugin on WordPress.org
+#: authyo-otp-for-bit-form.php:189
+#, php-format
+msgid "Authyo OTP for Bit Form requires the Bit Form plugin. Please install and activate it first. You can find it %s."
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:190
+msgid "here"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:193
+msgid "Plugin dependency check"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:261
+msgid "This site uses the Authyo OTP plugin to protect Bit Form forms with one-time password (OTP) verification. During the OTP process, the following data is temporarily processed by the Authyo service (app.authyo.io):"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:262
+msgid "Email address (for email OTP)"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:263
+msgid "Phone number (for SMS, WhatsApp, or Voice Call OTP)"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:264
+msgid "In addition, this site itself temporarily processes the following data locally (it is not sent to Authyo):"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:265
+msgid "Your IP address, in hashed (non-reversible) form and for at most 30 minutes, to limit repeated OTP requests"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:266
+msgid "A first-party cookie named authyo_bf_vid, set when you request an OTP. It holds a random value with no personal data, is HttpOnly and expires after 30 minutes. A hash of it links your completed verification to your form submission"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:266
+msgid "A hashed (non-reversible) fingerprint of the verified email address or phone number, for at most 30 minutes, so the value you submit can be confirmed as the one that was verified"
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:267
+msgid "For each administrator, which step of the plugin's setup tour was last reached (stored in the administrator's own user profile data; it contains no personal information)"
+msgstr ""
+
+#. translators: %s: link to the Authyo privacy policy
+#: authyo-otp-for-bit-form.php:270
+#, php-format
+msgid "Authyo is a product of Konceptwise Digital Media Pvt. Ltd. For details, see the %s."
+msgstr ""
+
+#: authyo-otp-for-bit-form.php:271
+msgid "Authyo Privacy Policy"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:102
+msgid "Settings"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:130
+msgid "Refreshing..."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:131
+msgid "Error refreshing countries"
+msgstr ""
+
+#. translators: %d: number of countries ticked in the list
+#: includes/class-authyo-bf-admin.php:133
+#: includes/class-authyo-bf-admin.php:930
+#, php-format
+msgid "Selected: %d"
+msgstr ""
+
+#. translators: 1: number of countries matching the search, 2: total number of countries
+#: includes/class-authyo-bf-admin.php:135
+#, php-format
+msgid "%1$d of %2$d countries"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:136
+#: includes/class-authyo-bf-admin.php:434
+msgid "Could not remove the keys. Please try again."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:363
+#: includes/class-authyo-bf-admin.php:391
+#: includes/class-authyo-bf-admin.php:417
+#: includes/class-authyo-bf-admin.php:497
+#: includes/class-authyo-bf-tour.php:159
+msgid "Permission denied"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:370
+msgid "Invalid form"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:394
+msgid "Could not fetch the country list from Authyo. Check your credentials and try again."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:476
+msgid "Your Authyo OTP wallet balance is low or exhausted. OTP verification is currently bypassed on your Bit Form forms until you top up your balance."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:481
+msgid "Add credits"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:483
+msgid "Dismiss this notice"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:527
+msgid "Authyo OTP for Bit Form: your WordPress security keys changed, so the stored Authyo API credentials could not be decrypted. Please re-enter your Client ID and Client Secret in the plugin settings."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:532
+msgid "Go to settings"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:557
+msgid "General"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:558
+msgid "Verification Methods"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:559
+msgid "Forms"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:560
+msgid "How to Use"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:571
+msgid "Your Authyo keys were removed. OTP verification is switched off until you add new keys."
+msgstr ""
+
+#. translators: %s: link to the General tab
+#: includes/class-authyo-bf-admin.php:582
+#, php-format
+msgid "Setup incomplete — add your Authyo API credentials to activate OTP verification. %s"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:583
+msgid "Go to General settings"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:591
+msgid "Authyo OTP settings sections"
+msgstr ""
+
+#. translators: %s: link to the Authyo support form
+#: includes/class-authyo-bf-admin.php:627
+#, php-format
+msgid "Need help? If you want support, you can connect with the Authyo support team by filling out %s."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:628
+msgid "this form"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:650
+msgid "Saved — leave blank to keep current value"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:661
+msgid "Don't have an Authyo account yet?"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:663
+msgid "Create a free Authyo account to get your Client ID and Client Secret — you'll need them below to activate OTP verification."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:667
+msgid "Create Your Free Authyo Account"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:671
+msgid "This button opens the Authyo sign-up page."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:674
+msgid "Once your account is ready, open your app in the Authyo dashboard to find your Client ID and Client Secret, as shown below:"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:679
+msgid "Authyo dashboard showing the Client ID and Client Secret fields for an app"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:687
+msgid "API Credentials"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:689
+msgid "Enter the Client ID and Client Secret from your Authyo dashboard below. This plugin sends the email addresses and/or phone numbers visitors enter to the Authyo API in order to deliver and verify one-time passcodes — no other form data is transmitted."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:693
+msgid "Client ID"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:706
+#: includes/class-authyo-bf-admin.php:724
+msgid "Saved"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:711
+msgid "Client Secret"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:732
+msgid "Remove saved keys"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:734
+msgid "Remove your saved Client ID and Client Secret? OTP verification will switch off on all forms until you add new keys. Your other settings are kept."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:736
+msgid "Yes, remove keys"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:737
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:769
+#: includes/class-authyo-bf-frontend.php:275
+msgid "Email"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:770
+#: includes/class-authyo-bf-frontend.php:272
+msgid "SMS"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:771
+#: includes/class-authyo-bf-frontend.php:273
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:772
+#: includes/class-authyo-bf-frontend.php:274
+msgid "Voice Call"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:777
+msgid "OTP Length"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:778
+msgid "Expiry (min)"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:779
+msgid "Resend Cooldown (sec)"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:780
+msgid "Max Resends"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:784
+msgid "All countries"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:785
+msgid "Selected countries only"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:786
+msgid "Single country (dropdown hidden)"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:802
+#: includes/class-authyo-bf-admin.php:805
+msgid "Enable OTP Channels"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:803
+msgid "Select which methods to enable for your visitors."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:816
+msgid "OTP Defaults"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:828
+msgid "Phone OTP Settings"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:830
+msgid "Primary Method"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:841
+msgid "Fallback Timer (sec)"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:849
+msgid "Allow visitor to choose method immediately"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:854
+#: includes/class-authyo-bf-admin.php:857
+#: includes/class-authyo-bf-frontend.php:270
+#: includes/class-authyo-bf-tour.php:260
+msgid "Skip Verification"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:855
+msgid "Allow visitors to skip OTP verification for specific channels. Use with caution."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:863
+msgid "Allow skip for Email verification"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:870
+msgid "Allow skip for Phone verification"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:877
+msgid "Country Dropdown Configuration"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:878
+msgid "Refresh"
+msgstr ""
+
+#. translators: 1: country count, 2: time ago
+#: includes/class-authyo-bf-admin.php:888
+#, php-format
+msgid "%1$d country loaded (updated %2$s ago)."
+msgid_plural "%1$d countries loaded (updated %2$s ago)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-authyo-bf-admin.php:894
+msgid "Country list not loaded yet. It is downloaded from Authyo when you save your API credentials; you can also click Refresh to fetch it now."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:900
+msgid "Country display mode"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:911
+msgid "Single country"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:913
+msgid "-- Choose a country --"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:921
+msgid "Selected countries"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:923
+msgid "Search countries"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:924
+#: includes/class-authyo-bf-frontend.php:284
+msgid "Search country..."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:942
+#: includes/class-authyo-bf-frontend.php:285
+msgid "No matching countries"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:946
+msgid "Default country"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:948
+msgid "-- None --"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:953
+msgid "Pre-selected automatically on page load for your visitors' convenience. They can still change it from the dropdown."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:992
+msgid "Per-Form OTP Verification"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:994
+msgid "Turn OTP verification off for individual forms — useful while building or testing a form, or for a form where OTP isn't needed. Forms stay OTP-enabled by default."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:998
+msgid "Bit Form does not appear to be active, so no forms could be loaded."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1011
+msgid "No Bit Form forms found yet."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1016
+msgid "Form"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1017
+msgid "OTP Verification"
+msgstr ""
+
+#. translators: %s: form name
+#: includes/class-authyo-bf-admin.php:1035
+#, php-format
+msgid "OTP verification for %s"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1091
+msgid "Connect Authyo"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1092
+msgid "Save your Client ID and Client Secret from the Authyo dashboard."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1094
+msgid "Open General"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1097
+msgid "Pick channels"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1098
+msgid "Turn on Email, SMS, WhatsApp or Voice Call and adjust OTP length, expiry and resend limits."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1100
+msgid "Open Verification Methods"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1103
+msgid "Build your form"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1104
+msgid "Add a native Email or Phone Number field in Bit Form. The Send OTP button appears on its own."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1109
+msgid "Choose forms"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1110
+msgid "Every matching form uses OTP by default. Switch it off for any form that doesn't need it."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1112
+msgid "Open Forms"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1134
+msgid "Testing a form?"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1135
+msgid "Switch it off on the Forms tab so no real OTPs are sent, then switch it back on to go live."
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1141
+msgid "Using a page cache?"
+msgstr ""
+
+#: includes/class-authyo-bf-admin.php:1142
+msgid "OTP pages are excluded automatically. If you turn OTP on after a page was cached, clear the cache once."
+msgstr ""
+
+#: includes/class-authyo-bf-api.php:219
+msgid "Failed to send OTP"
+msgstr ""
+
+#: includes/class-authyo-bf-api.php:292
+msgid "OTP Is Invalid or Expired"
+msgstr ""
+
+#: includes/class-authyo-bf-api.php:324
+msgid "Failed to fetch country list"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:238
+msgid "Send OTP"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:239
+msgid "Send SMS"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:240
+msgid "Send via WhatsApp"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:241
+msgid "Call Me"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:242
+msgid "Sending OTP..."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:243
+msgid "Resending..."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:244
+msgid "Sending SMS..."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:245
+msgid "Sending via WhatsApp..."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:246
+msgid "Calling..."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:247
+msgid "OTP Sent!"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:248
+msgid "OTP Sent"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:249
+msgid "Verify OTP"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:250
+msgid "Verifying..."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:251
+msgid "Resend OTP"
+msgstr ""
+
+#. translators: %s: number of seconds remaining
+#: includes/class-authyo-bf-frontend.php:253
+#, php-format
+msgid "Resend in %ss"
+msgstr ""
+
+#. translators: %d: number of digits
+#: includes/class-authyo-bf-frontend.php:255
+#, php-format
+msgid "Enter %d-digit OTP"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:256
+msgid "Email verification"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:257
+msgid "Phone verification"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:258
+msgid "Email verified"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:259
+msgid "Phone verified"
+msgstr ""
+
+#. translators: 1: status label (e.g. "Email verified"), 2: the verified email address or phone number
+#: includes/class-authyo-bf-frontend.php:261
+#, php-format
+msgid "%1$s: %2$s ✓"
+msgstr ""
+
+#. translators: %s: status label (e.g. "Email verification skipped")
+#: includes/class-authyo-bf-frontend.php:263
+#, php-format
+msgid "%s ✓"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:264
+msgid "Email verified (Auto-Verified)"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:265
+msgid "Phone verified (Auto-Verified)"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:266
+msgid "Change email"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:267
+msgid "Change number"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:268
+msgid "Email verification skipped"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:269
+msgid "Phone verification skipped"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:271
+msgid "Choose your preferred OTP delivery method:"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:276
+msgid "Try via WhatsApp"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:277
+msgid "Try via Voice Call"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:278
+msgid "Try via SMS"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:279
+msgid "Please enter a valid email"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:280
+msgid "Please enter a valid phone number"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:281
+msgid "Please enter a valid value"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:282
+msgid "Please select a country first"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:283
+msgid "Select country"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:286
+msgid "Error sending OTP"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:287
+msgid "Network error. Please try again."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:288
+msgid "Please enter OTP"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:289
+msgid "OTP must be 4-8 digits"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:290
+msgid "Invalid OTP"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:291
+msgid "Please enter your email before skipping"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:292
+msgid "Please enter your phone number before skipping"
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:293
+msgid "Please verify this field before submitting the form."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:496
+#: includes/class-authyo-bf-frontend.php:557
+#: includes/class-authyo-bf-frontend.php:751
+#: includes/class-authyo-bf-frontend.php:831
+#: includes/class-authyo-bf-tour.php:167
+msgid "Invalid request."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:533
+msgid "We could not complete the verification right now. Please try again later."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:571
+#: includes/class-authyo-bf-frontend.php:658
+msgid "Too many requests. Please try again later."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:590
+msgid "OTP verification is not enabled on this site."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:605
+#: includes/class-authyo-bf-frontend.php:776
+msgid "OTP verification is not enabled for this form."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:616
+msgid "Enter a valid email address."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:625
+msgid "Enter a valid phone number."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:669
+msgid "OTP verification is not configured on this site yet."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:762
+#: includes/class-authyo-bf-frontend.php:796
+msgid "Too many attempts. Please try again later."
+msgstr ""
+
+#: includes/class-authyo-bf-frontend.php:810
+msgid "This OTP has expired. Please request a new one."
+msgstr ""
+
+#: includes/class-authyo-bf-submission-gate.php:138
+msgid "Authyo OTP for Bit Form: the Bit Form submission pipeline this plugin depends on could not be found in the expected shape (a Bit Form update may have changed it). OTP verification may no longer be enforced on form submission. Please check that both plugins are up to date, and contact Authyo support if this continues."
+msgstr ""
+
+#: includes/class-authyo-bf-submission-gate.php:302
+msgid "Please verify your email address before submitting this form."
+msgstr ""
+
+#: includes/class-authyo-bf-submission-gate.php:303
+msgid "Please verify your phone number before submitting this form."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:203
+msgid "Your keys are already saved. Leave these fields blank to keep them, or type new values to replace them."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:204
+msgid "Paste your Client ID and Client Secret here, then click Save Changes. Your keys are stored encrypted."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:211
+msgid "Welcome"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:212
+msgid "This short tour shows you how to connect Authyo and turn on OTP verification for your Bit Form forms. You can close it at any time."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:218
+msgid "Create your Authyo account"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:219
+msgid "You need a free Authyo account. Click this button to open the sign-up page in a new tab, then come back here."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:225
+msgid "Find your keys"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:226
+msgid "In your Authyo dashboard, open your app. Your Client ID and Client Secret are shown there, as in this screenshot."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:232
+msgid "Add your keys"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:239
+msgid "Choose your channels"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:240
+msgid "Turn on the ways visitors can receive a code: Email, SMS, WhatsApp or Voice Call. Note: Voice Call currently works only on Indian phone numbers."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:246
+msgid "OTP defaults"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:247
+msgid "Set the code length, how long it stays valid, the wait before Resend, and the maximum number of resends."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:253
+msgid "Phone OTP settings"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:254
+msgid "Choose the primary phone method and the fallback timer. You can also let visitors choose their own method."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:261
+msgid "If you turn this on, visitors can skip OTP for that channel. Use it only when verification is optional."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:267
+msgid "Country dropdown"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:268
+msgid "Show all countries, only selected ones, or a single country. Pick a default country, and use Refresh to reload the list from Authyo."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:274
+msgid "Per-form control"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:275
+msgid "Every form with an Email or Phone field uses OTP by default. Switch it off here for any form that does not need it, for example while you are building or testing."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:281
+msgid "Try it on your form"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:282
+msgid "You are all set. Now open the page where your form is shown, enter an email address or phone number, click Send OTP, enter the code you receive, and submit the form. If you use a caching plugin, clear its cache once."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:344
+msgid "Connect your Authyo account"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:345
+msgid "Add your Client ID and Client Secret."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:352
+msgid "Enable Email OTP"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:353
+msgid "Turn on Email in Verification Methods."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:360
+msgid "Enable a phone method"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:361
+msgid "Turn on SMS, WhatsApp or Voice Call."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:368
+msgid "Review your verification methods"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:369
+msgid "Pick your channels and OTP options, then save."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:376
+msgid "Use OTP on a form"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:377
+msgid "Add an Email or Phone field to a form and keep OTP on."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:389
+msgid "Load the country list"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:390
+msgid "Needed for phone fields. Click Refresh in Verification Methods."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:399
+msgid "Try it on your form page"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:400
+msgid "Enter an email or phone on your form, send the OTP and submit."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:421
+msgid "Setup checklist"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:431
+#: includes/class-authyo-bf-tour.php:572
+msgid "All steps done. You are all set."
+msgstr ""
+
+#. translators: 1: number of finished steps, 2: total number of steps
+#: includes/class-authyo-bf-tour.php:436
+#: includes/class-authyo-bf-tour.php:571
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:452
+#: includes/class-authyo-bf-tour.php:568
+msgid "Done:"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:452
+#: includes/class-authyo-bf-tour.php:569
+msgid "To do:"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:459
+#: includes/class-authyo-bf-tour.php:567
+msgid "Undo"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:459
+#: includes/class-authyo-bf-tour.php:566
+msgid "Mark as done"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:462
+msgid "Open"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:488
+msgid "Resume tour"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:489
+#: includes/class-authyo-bf-tour.php:565
+msgid "Take the tour"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:498
+msgid "Support"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:499
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:504
+msgid "Close"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:507
+msgid "Welcome to Authyo OTP"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:508
+msgid "Take a quick 2-minute tour to set up OTP verification for your forms."
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:510
+msgid "Start tour"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:511
+msgid "Maybe later"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:557
+msgid "Setup tour"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:558
+msgid "Next"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:559
+msgid "Back"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:560
+msgid "Finish"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:561
+msgid "Skip tour"
+msgstr ""
+
+#: includes/class-authyo-bf-tour.php:562
+msgid "Close tour"
+msgstr ""
+
+#. translators: 1: current step number, 2: total number of steps
+#: includes/class-authyo-bf-tour.php:564
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: includes/helpers.php:856
+msgid "[Action Required] Authyo OTP wallet balance is low"
+msgstr ""
+
+#. translators: 1: site home URL  2: plugin settings admin URL
+#: includes/helpers.php:859
+#, php-format
+msgid ""
+"Your Authyo OTP wallet balance is low or exhausted.\n"
+"\n"
+"OTP verification on %1$s is currently bypassed — visitors can submit forms without completing OTP verification until the balance is topped up.\n"
+"\n"
+"Please log into your Authyo account, add credits, and then dismiss the warning notice in your WordPress admin:\n"
+"%2$s"
+msgstr ""

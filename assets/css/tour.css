@@ -1,0 +1,422 @@
+/* Authyo OTP for Bit Form — setup tour, welcome card and setup checklist.
+ * Loaded on the plugin's own settings screen only; every class is prefixed
+ * authyo-bf-tour-* / authyo-bf-checklist-*.
+ *
+ * The accent colour is the administrator's own WordPress admin theme colour
+ * (--wp-admin-theme-color), so the tour matches the buttons around it in every
+ * colour scheme; #2271b1 is the fallback for older WordPress versions.
+ */
+
+.authyo-bf-tour-welcome,
+.authyo-bf-tour-dialog,
+.authyo-bf-tour-spotlight {
+	--authyo-tour-accent: var(--wp-admin-theme-color, #2271b1);
+}
+
+/* "Take the tour" and "Support" buttons, side by side. */
+.authyo-bf-tour-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	max-width: 720px;
+	margin: 0 0 12px;
+}
+
+.authyo-bf-tour-bar .button .dashicons {
+	width: 18px;
+	height: 18px;
+	margin: 3px 4px 0 -2px;
+	font-size: 18px;
+	vertical-align: top;
+}
+
+/* First-visit offer. An invitation, not a gate: it does not cover the page. */
+.authyo-bf-tour-welcome {
+	position: relative;
+	max-width: 720px;
+	margin: 0 0 16px;
+	padding: 14px 44px 6px 16px;
+	background: #f3f8ff;
+	border: 1px solid #b8daff;
+	border-left: 4px solid var(--authyo-tour-accent);
+	border-radius: 6px;
+}
+
+.authyo-bf-admin-wrap .authyo-bf-tour-welcome h2 {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.authyo-bf-tour-welcome p {
+	margin: 0 0 10px;
+}
+
+.authyo-bf-tour-welcome-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.authyo-bf-tour-welcome-close,
+.authyo-bf-tour-x {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 4px;
+	color: #50575e;
+	cursor: pointer;
+}
+
+.authyo-bf-tour-welcome-close {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+}
+
+.authyo-bf-tour-welcome-close:hover,
+.authyo-bf-tour-x:hover {
+	color: #1d2327;
+	background: #e8eef5;
+}
+
+.authyo-bf-tour-welcome-close:focus-visible,
+.authyo-bf-tour-x:focus-visible {
+	outline: 2px solid var(--authyo-tour-accent);
+	outline-offset: 1px;
+}
+
+/* The target itself needs no styling: the spotlight does the highlighting. */
+.authyo-bf-tour-highlight {
+	border-radius: 4px;
+}
+
+/* Spotlight: a frame around the element of the current step. Its huge outer
+ * shadow is what dims the rest of the page (40%); it never receives a click. */
+.authyo-bf-tour-spotlight {
+	position: absolute;
+	z-index: 100000; /* Above the admin bar (99999), below the card. */
+	box-sizing: border-box;
+	border-radius: 8px;
+	outline: 3px solid var(--authyo-tour-accent);
+	outline-offset: 0;
+	box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.4);
+	pointer-events: none;
+	transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+
+.authyo-bf-tour-spotlight.is-instant {
+	transition: none;
+}
+
+/* Step number on the corner of the highlighted element. Dark with white text
+ * (about 16:1) so it stays readable in every WordPress admin colour scheme,
+ * including the light ones whose accent colour is too pale for white text. */
+.authyo-bf-tour-badge {
+	position: absolute;
+	top: -13px;
+	left: -13px;
+	box-sizing: border-box;
+	min-width: 26px;
+	height: 26px;
+	padding: 0 6px;
+	background: #1d2327;
+	border: 2px solid #fff;
+	border-radius: 13px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 22px;
+	text-align: center;
+}
+
+/* The tour card. Non-modal: the page behind it stays usable. */
+.authyo-bf-tour-dialog {
+	position: absolute;
+	z-index: 100001;
+	box-sizing: border-box;
+	width: 360px;
+	max-width: calc(100vw - 16px);
+	padding: 0 18px 14px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.1);
+	color: #1d2327;
+	transition: top 0.25s ease, left 0.25s ease;
+}
+
+.authyo-bf-tour-dialog:focus {
+	outline: none;
+}
+
+/* Used when the highlighted element is taller than most of the screen. */
+.authyo-bf-tour-dialog.is-docked {
+	position: fixed;
+	top: auto;
+	right: 24px;
+	bottom: 24px;
+	left: auto;
+}
+
+/* Pointer aimed at the highlighted element: a rotated square on the card edge. */
+.authyo-bf-tour-arrow {
+	position: absolute;
+	display: none;
+	width: 14px;
+	height: 14px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	transform: rotate(45deg);
+}
+
+.authyo-bf-tour-dialog[data-placement="bottom"] .authyo-bf-tour-arrow,
+.authyo-bf-tour-dialog[data-placement="top"] .authyo-bf-tour-arrow,
+.authyo-bf-tour-dialog[data-placement="right"] .authyo-bf-tour-arrow,
+.authyo-bf-tour-dialog[data-placement="left"] .authyo-bf-tour-arrow {
+	display: block;
+}
+
+/* Card below the element: pointer on the top edge, aiming up. */
+.authyo-bf-tour-dialog[data-placement="bottom"] .authyo-bf-tour-arrow {
+	top: -8px;
+	border-right: 0;
+	border-bottom: 0;
+}
+
+/* Card above the element: pointer on the bottom edge, aiming down. */
+.authyo-bf-tour-dialog[data-placement="top"] .authyo-bf-tour-arrow {
+	bottom: -8px;
+	border-top: 0;
+	border-left: 0;
+}
+
+/* Card to the right of the element: pointer on the left edge, aiming left. */
+.authyo-bf-tour-dialog[data-placement="right"] .authyo-bf-tour-arrow {
+	left: -8px;
+	border-top: 0;
+	border-right: 0;
+}
+
+/* Card to the left of the element: pointer on the right edge, aiming right. */
+.authyo-bf-tour-dialog[data-placement="left"] .authyo-bf-tour-arrow {
+	right: -8px;
+	border-bottom: 0;
+	border-left: 0;
+}
+
+/* Thin progress bar along the top edge of the card. */
+.authyo-bf-tour-progress {
+	height: 4px;
+	margin: 0 -18px;
+	overflow: hidden;
+	background: #e8eaed;
+	border-radius: 10px 10px 0 0;
+}
+
+.authyo-bf-tour-progress-fill {
+	display: block;
+	height: 100%;
+	background: var(--authyo-tour-accent);
+	transition: width 0.25s ease;
+}
+
+.authyo-bf-tour-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+.authyo-bf-tour-icon.dashicons {
+	flex: 0 0 auto;
+	width: 32px;
+	height: 32px;
+	background: #f0f6fc;
+	border-radius: 50%;
+	color: var(--authyo-tour-accent);
+	font-size: 18px;
+	line-height: 32px;
+	text-align: center;
+}
+
+.authyo-bf-tour-dialog .authyo-bf-tour-title {
+	flex: 1 1 auto;
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.authyo-bf-tour-dialog .authyo-bf-tour-x {
+	flex: 0 0 auto;
+	margin-right: -8px;
+}
+
+.authyo-bf-tour-dialog .authyo-bf-tour-body {
+	margin: 10px 0 14px;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.authyo-bf-tour-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.authyo-bf-tour-count {
+	color: #50575e;
+	font-size: 12px;
+}
+
+.authyo-bf-tour-buttons {
+	display: flex;
+	gap: 6px;
+}
+
+.authyo-bf-tour-dialog .authyo-bf-tour-skip {
+	margin-top: 10px;
+	color: #50575e;
+	font-size: 12px;
+	text-decoration: underline;
+}
+
+/* Setup checklist card (General tab): a compact header row (title, one segment
+ * per step, count) above a responsive grid of small step tiles. */
+.authyo-bf-settings-card.authyo-bf-checklist {
+	max-width: none;
+	margin-bottom: 16px;
+	padding: 12px 16px 14px;
+}
+
+.authyo-bf-checklist-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px 16px;
+	margin-bottom: 10px;
+}
+
+.authyo-bf-admin-wrap .authyo-bf-checklist-head h3 {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.authyo-bf-checklist-summary {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.authyo-bf-checklist-steps {
+	display: flex;
+	gap: 4px;
+}
+
+.authyo-bf-checklist-seg {
+	width: 28px;
+	height: 6px;
+	background: #dcdcde;
+	border-radius: 3px;
+}
+
+.authyo-bf-checklist-seg.is-done {
+	background: #1a7f37;
+}
+
+.authyo-bf-checklist-count {
+	color: #50575e;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.authyo-bf-checklist-items {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.authyo-bf-checklist-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 8px 10px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.authyo-bf-checklist-item.is-done {
+	background: #f4faf5;
+	border-color: #c9e4cf;
+}
+
+.authyo-bf-checklist-item .dashicons {
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	color: #646970;
+}
+
+.authyo-bf-checklist-item.is-done .dashicons {
+	color: #1a7f37;
+}
+
+.authyo-bf-checklist-text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.authyo-bf-checklist-text strong {
+	display: block;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.authyo-bf-checklist-text .description {
+	display: block;
+	margin: 1px 0 0;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+/* A finished step needs no instructions: the tick says it all. */
+.authyo-bf-checklist-item.is-done .authyo-bf-checklist-text .description {
+	display: none;
+}
+
+.authyo-bf-checklist-action {
+	flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.authyo-bf-tour-spotlight,
+	.authyo-bf-tour-dialog,
+	.authyo-bf-tour-progress-fill {
+		transition: none;
+		animation: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.authyo-bf-tour-dialog.is-docked {
+		right: 8px;
+		bottom: 8px;
+	}
+}
